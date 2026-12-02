@@ -69,12 +69,6 @@ h1,h2,h3{font-family:Fraunces,serif;font-weight:700;letter-spacing:-0.015em;marg
 .contact .ctas{justify-content:center}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8FA3AD;font-size:15px;border-top:1px solid #22343C}
 @media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.hero h1{font-size:42px}.section h2{font-size:34px}.section{padding-top:64px;padding-bottom:64px}.courses{padding:24px}}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:32px}
-.gal figure{margin:0}
-.gal .wide{grid-column:1/-1}
-.gal img,.gal video{width:100%;height:auto;border-radius:10px;border:1px solid #2E4650;display:block;object-fit:cover;aspect-ratio:3/4;background:#0F1D23}
-.gal .wide img{aspect-ratio:auto;max-height:640px}
-.gal figcaption{font-size:15px;color:#8FA3AD;margin-top:8px}
 .atlas{border:1px solid #2E4650;border-radius:12px;background:#0F1D23;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .atlas-copy{flex:1 1 480px;display:flex;flex-direction:column;gap:14px}
 .atlas-copy p{margin:0;font-size:18px;color:#B8C7CF}
@@ -84,6 +78,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .vids{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .vids a{display:inline-block;border:1px solid #4A6573;border-radius:6px;padding:10px 16px;color:#E8EEF2;text-decoration:none;font-weight:500}
 .vids a:hover{border-color:#7FD6E0;color:#7FD6E0}
+.hero-photo{flex:0 1 340px;margin:0 auto}
+.hero-photo img{width:100%;height:auto;border-radius:12px;border:1px solid #2E4650;display:block}
 </style>
 </head>
 <body>
@@ -110,6 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <a class="btn ghost" href="#consulting">See what I do</a>
 </div>
 </div>
+<div class="hero-photo"><img src="/img/xray-jared.jpg" alt="Jared Cedar in a surgical cap, mask and lead apron" width="720" height="864"></div>
 </header>
 
 <div class="creds"><div class="wrap">
@@ -170,13 +167,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <p>I'm Jared Cedar, a radiologic technologist registered in radiography and CT. I work as a surgical radiologic technologist and Radiation Safety Officer, and I've taught radiography students and built curriculum for radiography programs.</p>
 <p>Before that I worked on accreditation and credentialing: multi-agency compliance for an allied health school, and case work for the ARRT. Lately I've been building a model for closing the CT technologist shortage, which is where the cross-training work comes from.</p>
 </div>
-<div class="side"><figure><img src="/img/xray-jared.jpg" alt="Jared Cedar in a surgical cap, mask and lead apron" width="720" height="864" loading="lazy"></figure>
+<div class="side"><figure><img src="/img/xray-or-selfie.jpg" alt="Jared in a surgical cap and scrubs by an OR window with fall trees outside" width="900" height="1134" loading="lazy"><figcaption style="font-size:14px;color:#8FA3AD;margin-top:6px">Between cases.</figcaption></figure>
 <dl>
 <dt>Registry</dt><dd>R.T.(R)(CT)(ARRT)</dd>
 <dt>Compliance</dt><dd>JRCERT, ARRT and regional accreditation</dd>
 <dt>Credentialing</dt><dd>ICE Credentialing Specialist (2023)</dd>
 <dt>Based in</dt><dd>Minneapolis</dd>
 </dl>
+<figure style="margin-top:24px"><img src="/img/xray-bobblehead.jpg" alt="AI-generated bobblehead of Jared in scrubs and a lead apron, arms crossed, labeled Jared" width="900" height="900" loading="lazy" style="max-width:220px"><figcaption style="font-size:11px;color:#6F8590;margin-top:6px">Artist rendition of a bobblehead using AI images</figcaption></figure>
 </div>
 </div>
 </section>
@@ -205,17 +203,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 </ul>
 <p class="fine">Videos from the Kaiser Permanente School of Allied Health Sciences, linked with permission.</p>
 </div>
-</div>
-</div>
-</section>
-
-<section id="gallery">
-<div class="wrap section" style="padding-top:0">
-<div class="mono">On the job</div>
-<h2 style="margin-top:8px">In the OR, and in my imagination</h2>
-<div class="gal">
-<figure><img src="/img/xray-or-selfie.jpg" alt="Jared in a surgical cap and scrubs by an OR window with fall trees outside" width="900" height="1134" loading="lazy"><figcaption>Between cases.</figcaption></figure>
-<figure><img src="/img/xray-bobblehead.jpg" alt="AI-generated bobblehead of Jared in scrubs and a lead apron, arms crossed, labeled Jared" width="900" height="900" loading="lazy"><figcaption style="font-size:11px;color:#6F8590">Artist rendition of a bobblehead using AI images</figcaption></figure>
 </div>
 </div>
 </section>

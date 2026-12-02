@@ -75,6 +75,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .gal img,.gal video{width:100%;height:auto;border-radius:10px;border:1px solid #2E4650;display:block;object-fit:cover;aspect-ratio:3/4;background:#0F1D23}
 .gal .wide img{aspect-ratio:auto;max-height:640px}
 .gal figcaption{font-size:15px;color:#8FA3AD;margin-top:8px}
+.atlas{border:1px solid #2E4650;border-radius:12px;background:#0F1D23;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.atlas-copy{flex:1 1 480px;display:flex;flex-direction:column;gap:14px}
+.atlas-copy p{margin:0;font-size:18px;color:#B8C7CF}
+.atlas-audio{flex:1 1 300px}
+.atlas-audio .fine{margin:8px 0 0;font-size:14px;color:#8FA3AD}
+@media (max-width:640px){.atlas{padding:24px}}
 </style>
 </head>
 <body>
@@ -84,6 +90,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="links">
 <a href="#consulting">Consulting</a>
 <a href="#ct">CT cross-training</a>
+<a href="#atlas">Atlas</a>
 <a href="#courses">Courses</a>
 <a href="#about">About</a>
 <a class="btn" style="padding:10px 18px;font-size:15px" href="#contact">Contact</a>
@@ -167,6 +174,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <dt>Credentialing</dt><dd>ICE Credentialing Specialist (2023)</dd>
 <dt>Based in</dt><dd>Minneapolis</dd>
 </dl>
+</div>
+</div>
+</section>
+
+<section id="atlas">
+<div class="wrap section" style="padding-top:0">
+<div class="atlas">
+<div class="atlas-copy">
+<div class="mono">Selected work</div>
+<h2 style="margin-top:8px">Radiographic Positioning Atlas</h2>
+<p>A searchable positioning reference for radiography students: look up a projection by name, anatomy or body region and get the positioning, central ray and image criteria in one place. It started as a video series I made for the Kaiser Permanente School of Allied Health Sciences.</p>
+<div class="ctas" style="margin-top:8px">
+<a class="btn" href="https://jaredcedar-hue.github.io/positioning-atlas/" target="_blank" rel="noopener">Open the Atlas</a>
+<a class="btn ghost" href="https://kp.qumucloud.com/view/kpsahs_positioing_atlas_introduction" target="_blank" rel="noopener">Watch the original intro</a>
+</div>
+</div>
+<div class="atlas-audio">
+<div class="mono" style="color:#B8C7CF">Listen: the introduction, in my voice</div>
+<audio controls preload="none" src="/audio/positioning-atlas-intro.mp3" style="width:100%;margin-top:12px"></audio>
+<p class="fine">About one minute.</p>
+</div>
 </div>
 </div>
 </section>

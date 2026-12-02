@@ -97,6 +97,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .cform .btn{margin-top:18px;align-self:flex-start;cursor:pointer}
 .cnote{font-size:15px !important;margin:8px 0 0 !important;max-width:none !important}
 .cnote a{color:#F7F7F2}
+.zen{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.zen-copy{flex:1 1 480px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
+.zen-clip{margin:0 auto;flex:0 1 280px;text-align:center}
+.zen-clip video{width:100%;aspect-ratio:576/1048;object-fit:cover;border-radius:14px;box-shadow:12px 12px 0 #0F2A43;display:block}
+.zen-clip figcaption{font-size:14px;color:#4A5A6A;margin-top:24px}
 </style>
 </head>
 <body>
@@ -163,15 +169,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 </section>
 
 <section id="work">
-<div class="wrap section">
+<div class="wrap section zen">
+<div class="zen-copy">
 <h2>The DinkZilla curriculum</h2>
 <p class="lead">Points are won at the kitchen line. So that's where we live.</p>
-<div class="grid4">
+<div class="grid2">
 <div class="item"><h3>Dinks and resets</h3><p>Soft hands, calm face, their ball in the net.</p></div>
 <div class="item"><h3>The third-shot drop</h3><p>Get to the kitchen without getting tagged on the way in.</p></div>
 <div class="item"><h3>Footwork</h3><p>Get out of no-man's-land. It has that name for a reason.</p></div>
-<div class="item"><h3>Serve and return</h3><p>Start every point like you meant it.</p></div>
+<div class="item"><h3>Zen pickleball</h3><p>Breathe. Reset. Let them overhit.</p></div>
 </div>
+</div>
+<figure class="zen-clip"><video src="/img/zen-dinkzilla.mp4" poster="/img/zen-dinkzilla.jpg" autoplay muted loop playsinline aria-label="Zen DinkZilla: Jared meditating on a pickleball court at dawn"></video><figcaption>Zen DinkZilla, made with AI (Sora)</figcaption></figure>
 </div>
 </section>
 

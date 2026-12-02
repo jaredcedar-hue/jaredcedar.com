@@ -74,6 +74,12 @@ h1,h2,h3{font-family:Fraunces,serif;font-weight:700;letter-spacing:-0.015em;marg
 .contact .ctas{justify-content:center}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8FA3AD;font-size:15px;border-top:1px solid #22343C}
 @media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.hero h1{font-size:42px}.section h2{font-size:34px}.section{padding-top:64px;padding-bottom:64px}.courses{padding:24px}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:32px}
+.gal figure{margin:0}
+.gal .wide{grid-column:1/-1}
+.gal img,.gal video{width:100%;height:auto;border-radius:10px;border:1px solid #2E4650;display:block;object-fit:cover;aspect-ratio:3/4;background:#0F1D23}
+.gal .wide img{aspect-ratio:auto;max-height:640px}
+.gal figcaption{font-size:15px;color:#8FA3AD;margin-top:8px}
 </style>
 </head>
 <body>
@@ -182,6 +188,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <dt>Credentialing</dt><dd>ICE Credentialing Specialist (2023)</dd>
 <dt>Based in</dt><dd>Minneapolis</dd>
 </dl>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="wrap section" style="padding-top:0">
+<div class="mono">On the job</div>
+<h2 style="margin-top:8px">In the lab, in the OR, and in my imagination</h2>
+<div class="gal">
+<figure class="wide"><img src="/img/xray-teaching-lab.jpg" alt="Jared demonstrating at an upright detector in a radiography lab, with a camera on a tripod" width="1200" height="817" loading="lazy"><figcaption>Filming a radiography lesson in the lab.</figcaption></figure>
+<figure><img src="/img/xray-or-selfie.jpg" alt="Jared in a surgical cap and scrubs by an OR window with fall trees outside" width="900" height="1134" loading="lazy"><figcaption>Between cases.</figcaption></figure>
+<figure><img src="/img/xray-bobblehead.jpg" alt="AI-generated bobblehead of Jared in scrubs and a lead apron, arms crossed, labeled Jared" width="900" height="900" loading="lazy"><figcaption>The collector's edition. Made with AI.</figcaption></figure>
+<figure><video src="/img/xray-polar-bear.mp4" poster="/img/xray-polar-bear.jpg" autoplay muted loop playsinline aria-label="AI-generated clip of Jared in scrubs with a polar bear in an imaging room"></video><figcaption>Not a real patient. Made with AI.</figcaption></figure>
 </div>
 </div>
 </section>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DinkZilla · Pickleball lessons in Minneapolis from league champ Jared Cedar</title>
-<meta name="description" content="DinkZilla is Jared Cedar, Tuesday 4.0 league champion at Chip's. Private and two-person pickleball lessons in Minneapolis.">
+<meta name="description" content="DinkZilla is Jared Cedar, Tuesday 4.0 league champion at Chip's. Pickleball lessons in Minneapolis: private, two-person, or your idea.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -88,6 +88,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .bio{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .bio p{margin:0;font-size:20px;color:#2B4258;flex:1 1 380px}
 .bio .quote{flex:0 1 380px}
+.cform{max-width:560px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:8px}
+.cform label{font-weight:600;font-size:16px;margin-top:10px}
+.cform label span{font-weight:400;opacity:0.8}
+.cform input,.cform textarea{font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:2px solid #0F2A43;background:#F7F7F2;color:#0F2A43}
+.cform input:focus,.cform textarea:focus{outline:3px solid #D4F23A;outline-offset:1px}
+.cform .btn{margin-top:18px;align-self:flex-start;cursor:pointer}
+.cnote{font-size:15px !important;margin:8px 0 0 !important;max-width:none !important}
+.cnote a{color:#F7F7F2}
 </style>
 </head>
 <body>
@@ -99,7 +107,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <a href="#film">Film</a>
 <a href="#lessons">Lessons</a>
 <a href="#tiktok">TikTok</a>
-<a href="#book">Book</a>
+<a href="#book">Contact</a>
 </div>
 </nav>
 
@@ -143,13 +151,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <section id="lessons" class="dark">
 <div class="wrap section">
 <h2>Lessons</h2>
-<p class="lead">Sixty minutes on a court near you. You leave with one fix that actually sticks.</p>
+<p class="lead">I'd love to hear from you, and I'm open to ideas. Here's what people usually ask for.</p>
 <div class="cards">
-<div class="card"><h3>Private lesson</h3><p>You, me, and every dink you've been avoiding.</p><div class="price">$75</div></div>
-<div class="card"><h3>Two-person lesson</h3><p>Bring your partner. Settle who keeps poaching.</p><div class="price">$110</div></div>
-<div class="card"><h3>Five-pack</h3><p>Five private lessons. Commit to the bit and save $50.</p><div class="price">$325</div></div>
+<div class="card"><h3>Private lesson</h3><p>You, me, and every dink you've been avoiding.</p></div>
+<div class="card"><h3>Two-person lesson</h3><p>Bring your partner. Settle who keeps poaching.</p></div>
+<div class="card"><h3>Your idea</h3><p>A group clinic, a birthday on the court, an office grudge match. Pitch me.</p></div>
 </div>
-<p class="fine">First lesson starts with a quick look at your game. Cancel up to 24 hours ahead.</p>
+<div style="margin-top:32px"><a class="btn" href="#book">Get in touch</a></div>
 </div>
 </section>
 
@@ -202,14 +210,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <section id="book" class="book">
 <div class="wrap section">
-<h2>Book DinkZilla</h2>
-<p>Send your level, the shot that's haunting you, and a few times that work. I'll write back with a court and a time.</p>
-<div class="ctas">
-<a class="btn" href="mailto:JaredCedar@me.com?subject=DinkZilla%20lesson&amp;body=My%20level%3A%20%0AWhat%20I%20want%20to%20fix%3A%20%0ATimes%20that%20work%3A%20">Email JaredCedar@me.com</a>
-<a class="phone" href="sms:6512266327">or text 651.226.6327</a>
-</div>
+<h2>Let's talk pickleball</h2>
+<p>I'd love to hear from you, and I'm open to ideas. Tell me what you're after and I'll get back to you.</p>
+<form id="contact" class="cform" novalidate>
+<label for="c-name">Name</label>
+<input id="c-name" name="name" type="text" autocomplete="name" required>
+<label for="c-contact">Email or phone</label>
+<input id="c-contact" name="contact" type="text" autocomplete="email" required>
+<label for="c-level">Your level <span>(optional)</span></label>
+<input id="c-level" name="level" type="text" placeholder="New, 3.0, 3.5, 4.0...">
+<label for="c-msg">What do you have in mind?</label>
+<textarea id="c-msg" name="message" rows="5" required placeholder="A lesson, a clinic for your group, a shot that's haunting you..."></textarea>
+<button class="btn" type="submit">Send</button>
+<p class="cnote" id="c-note" aria-live="polite">This opens your email app with your message filled in. Or text <a href="sms:6512266327">651.226.6327</a>.</p>
+</form>
 </div>
 </section>
+<script>
+document.getElementById('contact').addEventListener('submit',function(e){
+e.preventDefault();var f=e.target,n=f.name.value.trim(),c=f.contact.value.trim(),m=f.message.value.trim(),l=f.level.value.trim();
+if(!n||!c||!m){document.getElementById('c-note').textContent='Please add your name, a way to reach you, and a message.';return;}
+var body='Name: '+n+'\nReach me at: '+c+(l?'\nLevel: '+l:'')+'\n\n'+m;
+window.location.href='mailto:JaredCedar@me.com?subject='+encodeURIComponent('Pickleball: '+n)+'&body='+encodeURIComponent(body);
+});
+</script>
 
 <footer><div class="wrap"><div>© 2026 Jared Cedar · Minneapolis</div><div style="display:flex;gap:20px"><a href="https://www.tiktok.com/@dinkzilla1">TikTok @dinkzilla1</a><a href="/">jaredcedar.com</a></div></div></footer>
 

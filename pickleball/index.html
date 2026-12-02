@@ -28,10 +28,11 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0}
 .hero h1{font-size:72px;line-height:0.98}
 .hero p{font-size:20px;color:#2B4258;max-width:520px;margin:0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.court-wrap{flex:1 1 340px;display:flex;justify-content:center}
+.court-wrap{flex:1 1 440px;display:flex;justify-content:center}
 .court{position:relative;width:100%;max-width:360px;aspect-ratio:360/500;background:#1E5AA8;border-radius:14px;box-shadow:12px 12px 0 #0F2A43;overflow:hidden}
 .court .l{position:absolute;background:#F7F7F2}
 .court .ball{position:absolute;width:28px;height:28px;border-radius:50%;background:#D4F23A;border:2px solid #0F2A43;left:62%;top:30%}
+.clip{width:100%;max-width:560px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:12px 12px 0 #0F2A43;background:#1E5AA8;display:block}
 .court .lbl{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#F7F7F2}
 .dark{background:#0F2A43;color:#F7F7F2}
 .section{padding-top:88px;padding-bottom:88px}
@@ -54,7 +55,11 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0}
 .step p{margin:0;color:#2B4258}
 .about{background:#EDEEE3}
 .about .row{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
-.quote{flex:0 1 340px;background:#D4F23A;border:2px solid #0F2A43;border-radius:14px;padding:36px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;line-height:1.15}
+.side{flex:0 1 340px;display:flex;flex-direction:column;gap:20px}
+.side figure{margin:0}
+.side img{width:100%;max-width:300px;border-radius:14px;border:2px solid #0F2A43;display:block;height:auto}
+.side figcaption{font-size:15px;color:#4A5A6A;margin-top:8px}
+.quote{background:#D4F23A;border:2px solid #0F2A43;border-radius:14px;padding:36px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;line-height:1.15}
 .about .text{flex:1 1 420px;display:flex;flex-direction:column;gap:16px}
 .about .text p{margin:0;font-size:19px;color:#2B4258}
 details{border-top:2px solid #0F2A43;padding:20px 0}
@@ -95,19 +100,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 </div>
 </div>
 <div class="court-wrap">
-<div class="court" role="img" aria-label="Diagram of a pickleball court with a ball in the kitchen">
-<div class="l" style="left:7%;right:7%;top:5.6%;height:3px"></div>
-<div class="l" style="left:7%;right:7%;bottom:5.6%;height:3px"></div>
-<div class="l" style="left:7%;top:5.6%;bottom:5.6%;width:3px"></div>
-<div class="l" style="right:7%;top:5.6%;bottom:5.6%;width:3px"></div>
-<div class="l" style="left:3%;right:3%;top:50%;height:5px;margin-top:-2px"></div>
-<div class="l" style="left:7%;right:7%;top:36%;height:3px"></div>
-<div class="l" style="left:7%;right:7%;bottom:36%;height:3px"></div>
-<div class="l" style="left:50%;top:5.6%;height:30.4%;width:3px"></div>
-<div class="l" style="left:50%;bottom:5.6%;height:30.4%;width:3px"></div>
-<div class="lbl" style="top:41%">The kitchen</div>
-<div class="ball"></div>
-</div>
+<video class="clip" src="/img/drill.mp4" poster="/img/drill-poster.jpg" autoplay muted loop playsinline aria-label="Jared hitting forehands on an outdoor court"></video>
 </div>
 </header>
 
@@ -151,7 +144,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <section id="about" class="about">
 <div class="wrap section row">
+<div class="side">
+<figure><img src="/img/lucky-shots-2nd.jpg" alt="Jared with a medal at Lucky Shots" width="263" height="400" loading="lazy"><figcaption>2nd place, Lucky Shots Sunday Individual League (spring)</figcaption></figure>
 <div class="quote">Always happy to talk dinking, or dink while talking.</div>
+</div>
 <div class="text">
 <h2>About</h2>
 <p>Jared teaches private pickleball lessons in Minneapolis. He's a teacher by trade, a radiography educator and technologist, and he coaches the way he teaches: one clear fix at a time, then a drill to make it stick.</p>

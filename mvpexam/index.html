@@ -237,8 +237,8 @@ input,select{font:inherit}
 <!-- Load question data via script tag (works with file:// and http://) -->
 <script src="sample_data.js"></script>
 <script>
-// Fill these in after setting up Lemon Squeezy and deploying the unlock worker.
-const BUY_URL = 'https://YOUR-STORE.lemonsqueezy.com/buy/YOUR-PRODUCT';
+// Fill these in after setting up the Polar product and deploying the unlock worker.
+const BUY_URL = 'https://buy.polar.sh/YOUR-CHECKOUT-LINK';
 const UNLOCK_URL = 'https://mvpexam-unlock.YOUR-SUBDOMAIN.workers.dev/unlock';
 const FULL_COUNT = 819;
 const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');

@@ -76,6 +76,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .atlas-audio{flex:1 1 300px}
 .atlas-audio .fine{margin:8px 0 0;font-size:14px;color:#8FA3AD}
 @media (max-width:640px){.atlas{padding:24px}}
+.atlas-bts{flex:1 1 100%}
+.bts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.bts-row figure{margin:0}.bts-row img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+@media (max-width:640px){.bts-row{grid-template-columns:1fr 1fr}.bts-row figure:last-child{grid-column:span 2}}
 .atlas-shots{flex:1 1 100%;display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
 .atlas-shots figure{margin:0}
 .atlas-shots img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #2E4650}
@@ -234,6 +238,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <li><a href="https://kp.qumucloud.com/view/Chest_AP_Video" target="_blank" rel="noopener">Chest AP</a></li>
 </ul>
 <p class="fine">Videos from the Kaiser Permanente School of Allied Health Sciences, linked with permission.</p>
+</div>
+<div class="atlas-bts">
+<div class="mono" style="color:#B8C7CF">Behind the scenes · the 2017 video shoot</div>
+<div class="bts-row">
+<figure><img src="/img/atlas-shoot-positioning.jpg" alt="Technologist positioning the x-ray tube while a seated patient in a gown waits, in a radiography lab" width="1200" height="900" loading="lazy"></figure>
+<figure><img src="/img/atlas-shoot-filming.jpg" alt="Camera on a tripod filming a presenter in a white coat in front of a wall Bucky" width="1200" height="900" loading="lazy"></figure>
+<figure><img src="/img/atlas-shoot-whiteboard.jpg" alt="Instructor at a whiteboard walking the crew through the shot list beside the x-ray table" width="1200" height="900" loading="lazy"></figure>
+</div>
+<p class="fine" style="margin:8px 0 0;font-size:14px;color:#8FA3AD">Shooting the positioning videos in the x-ray lab. Real rooms, real equipment, real positioning.</p>
 </div>
 <div class="atlas-shots">
 <figure class="wide"><img src="/img/atlas-browse.jpg" alt="Positioning Atlas showing the Chest section: six projection cards with kVp, SID, grid and IR size tags and Watch and Radiopaedia buttons" width="1600" height="713" loading="lazy"><figcaption>Browse by body region. Every projection shows its technique at a glance.</figcaption></figure>

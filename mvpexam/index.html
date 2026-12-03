@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/img/xray-shoe-favicon.png">
-<title>ARRT Radiography Review · Jared Cedar</title>
-<meta name="description" content="819 ARRT radiography practice questions with image-based items, a timed 220-question exam, flashcards and analytics. Try 50 free.">
+<title>PaddleRad Radiography Review · Jared Cedar</title>
+<meta name="description" content="755 practice questions for the ARRT® Radiography Exam, a timed 220-question exam, flashcards and analytics. Try 50 free.">
 <link rel="canonical" href="https://jaredcedar.com/mvpexam/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jared Cedar">
-<meta property="og:title" content="ARRT Radiography Review · Jared Cedar">
-<meta property="og:description" content="819 ARRT radiography practice questions with image-based items, a timed 220-question exam, flashcards and analytics. Try 50 free.">
+<meta property="og:title" content="PaddleRad Radiography Review · Jared Cedar">
+<meta property="og:description" content="755 practice questions for the ARRT® Radiography Exam, a timed 220-question exam, flashcards and analytics. Try 50 free.">
 <meta property="og:url" content="https://jaredcedar.com/mvpexam/">
 <meta property="og:image" content="https://jaredcedar.com/img/og/mvpexam.jpg">
 <meta property="og:image:width" content="1200">
@@ -251,15 +251,16 @@ input,select{font:inherit}
 // Fill these in after setting up the Polar product and deploying the unlock worker.
 const BUY_URL = 'https://buy.polar.sh/polar_cl_PYTfOGd56FtH9r0xje4l3sN3UFAqVTdlHCKWG3MQUee';
 const UNLOCK_URL = 'https://mvpexam-unlock.paddlerad.workers.dev/unlock';
-const FULL_COUNT = 819;
-const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
+const FULL_COUNT = 755;
+const SALES_PAUSED = true; // flip to false when the question review is done
+const STORE_READY = !SALES_PAUSED && !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
 </script>
 
 <div x-data="app()" x-init="init()">
   <!-- HEADER -->
   <header class="header">
     <div class="container header-inner">
-      <a class="logo" href="/" title="jaredcedar.com" style="text-decoration:none;color:inherit">🩻 <span>ARRT Review</span></a>
+      <a class="logo" href="/" title="jaredcedar.com" style="text-decoration:none;color:inherit"><img src="/img/xray-shoe-favicon.png" alt="" style="width:22px;height:22px;vertical-align:-4px;border-radius:4px"> <span>PaddleRad Review</span></a>
       <nav class="nav" x-show="mode!=='home'">
         <button class="nav-btn" :class="{'active':mode==='exam'}" @click="switchMode('exam')">📝 Exam</button>
         <button class="nav-btn" :class="{'active':mode==='timed'}" @click="switchMode('timed')">⏱️ Timed<span class="lock-tag" x-show="!unlocked">🔒</span></button>
@@ -283,13 +284,14 @@ const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
       <!-- ==================== UNLOCK PANEL (home + unlock view) ==================== -->
       <div x-show="!loading && !unlocked && mode==='unlock'" class="hero" style="padding-bottom:0;margin-bottom:24px">
         <h1 class="hero-title" style="font-size:36px">Get the full question bank</h1>
-        <p class="hero-subtitle">The free sample has 50 questions. The full bank has 819, plus the 220-question timed exam.</p>
+        <p class="hero-subtitle">The free sample has 50 questions. The full bank has 755, plus the 220-question timed exam.</p>
       </div>
       <!-- ==================== HOME / LANDING PAGE ==================== -->
       <div x-show="!loading && (mode==='home'||mode==='unlock')" style="animation:fadeIn .4s ease-out">
         <div class="hero" x-show="mode==='home'">
-          <h1 class="hero-title">Master Your ARRT Radiography Exam</h1>
-          <p class="hero-subtitle" x-text="unlocked ? 'All 819 practice questions unlocked. Good luck on the exam.' : '819 practice questions with real radiographic images. Try 50 free, then unlock the full bank for $19.'"></p>
+          <h1 class="hero-title">PaddleRad Radiography Review</h1>
+          <p class="text-sm text-muted" style="margin:-4px 0 12px">Practice questions for the ARRT® Radiography Exam</p>
+          <p class="hero-subtitle" x-text="unlocked ? 'Full question bank unlocked. Good luck on the exam.' : '755 practice questions from a working technologist. Try 50 free.'"></p>
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-val" x-text="unlocked ? allQuestions.length : FULL_COUNT"></div>
@@ -299,19 +301,16 @@ const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
               <div class="hero-stat-val" x-text="categories.length || '4'"></div>
               <div class="hero-stat-label">Categories</div>
             </div>
-            <div class="hero-stat">
-              <div class="hero-stat-val" x-text="unlocked ? allQuestions.filter(q=>q.img).length : 64"></div>
-              <div class="hero-stat-label">Image Qs</div>
-            </div>
           </div>
         </div>
 
         <div x-show="!unlocked && (mode==='home'||mode==='unlock')" class="unlock" style="order:0">
-          <h2>Unlock all 819 questions for $19</h2>
-          <p>One payment, no subscription. You get every question, the 220-question timed exam, and all image-based items. After checkout you'll get a license key by email. Paste it here to unlock.</p>
+          <h2 x-text="STORE_READY ? 'Unlock all '+FULL_COUNT+' questions for $19' : 'The full question bank is being updated'"></h2>
+          <p x-show="STORE_READY">One payment, no subscription. You get every question and the 220-question timed exam. After checkout you'll get a license key by email. Paste it here to unlock.</p>
+          <p x-show="!STORE_READY">I'm reviewing and updating the full bank before it goes on sale. The 50 free questions are open now.</p>
           <div class="unlock-row" x-show="!STORE_READY">
-            <a class="btn btn-primary" href="mailto:JaredCedar@me.com?subject=ARRT%20Review%20full%20version">Email me when it's ready</a>
-            <span class="text-sm text-muted">The full version is almost ready.</span>
+            <a class="btn btn-primary" href="mailto:JaredCedar@me.com?subject=PaddleRad%20Radiography%20Review">Email me when it's ready</a>
+            <span class="text-sm text-muted">Email me and I'll tell you when the full version is ready.</span>
           </div>
           <div class="unlock-row" x-show="STORE_READY">
             <a class="btn btn-primary" :href="BUY_URL" target="_blank" rel="noopener">Buy full access · $19</a>
@@ -333,7 +332,7 @@ const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
           <div class="mode-card" @click="switchMode('timed')" style="animation:slideUp .4s ease-out">
             <div class="mode-card-icon">⏱️</div>
             <h3 class="mode-card-title">Timed Exam</h3>
-            <p class="mode-card-desc">Take the full ARRT experience: 220 questions in 3.5 hours</p>
+            <p class="mode-card-desc">A full-length mock exam: 220 questions in 3.5 hours</p>
             <div class="mode-card-meta" x-text="unlocked ? 'Real exam simulation' : '🔒 Full version'"></div>
           </div>
 
@@ -364,7 +363,7 @@ const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
       <div x-show="!loading && (mode==='exam'||mode==='timed') && phase==='setup'" class="setup">
         <div class="card">
           <h2 x-text="mode==='timed'?'Timed Exam Setup':'Exam Setup'"></h2>
-          <p class="text-sm text-muted mb-4" x-text="mode==='timed'?'Simulates real ARRT conditions: 220 questions, 3.5 hour time limit.':'Configure your practice exam below.'"></p>
+          <p class="text-sm text-muted mb-4" x-text="mode==='timed'?'Full-length mock exam: 220 questions, 3.5 hour time limit.':'Configure your practice exam below.'"></p>
           <div class="sample-note" x-show="!unlocked">Free sample: 50 of 819 questions. <a @click="switchMode('unlock')">Unlock all for $19 →</a></div>
 
           <div class="form-group">
@@ -698,7 +697,7 @@ const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
 // ===== CROSSWORD TERMS =====
 const CW_TERMS = [
   {term:"RADIOGRAPHY",clue:"The production of radiographs using x-rays"},
-  {term:"CERTIFICATION",clue:"ARRT credential demonstrating professional competency"},
+  {term:"CERTIFICATION",clue:"Credential demonstrating professional competency"},
   {term:"EQUIPMENT",clue:"X-ray machine and accessories used in the radiography lab"},
   {term:"TECHNIQUE",clue:"Factors affecting radiographic quality (mA, kVp, time)"},
   {term:"EXPOSURE",clue:"The application of x-ray energy to create an image"},
@@ -1378,5 +1377,6 @@ function app() {
   };
 }
 </script>
+<footer style="max-width:900px;margin:40px auto 24px;padding:0 20px;font-size:12px;line-height:1.5;color:#6b7280;text-align:center">PaddleRad Radiography Review is an independent study tool. It is not authorized by, sponsored by, or affiliated with The American Registry of Radiologic Technologists (ARRT®), which owns the ARRT mark. ARRT® is a registered trademark of The American Registry of Radiologic Technologists.</footer>
 </body>
 </html>

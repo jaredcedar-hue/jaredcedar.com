@@ -239,7 +239,7 @@ input,select{font:inherit}
 <script>
 // Fill these in after setting up the Polar product and deploying the unlock worker.
 const BUY_URL = 'https://buy.polar.sh/polar_cl_PYTfOGd56FtH9r0xje4l3sN3UFAqVTdlHCKWG3MQUee';
-const UNLOCK_URL = 'https://mvpexam-unlock.YOUR-SUBDOMAIN.workers.dev/unlock';
+const UNLOCK_URL = 'https://mvpexam-unlock.paddlerad.workers.dev/unlock';
 const FULL_COUNT = 819;
 const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
 </script>
@@ -854,6 +854,10 @@ function app() {
       try { key = localStorage.getItem('arrt_license'); bank = JSON.parse(localStorage.getItem('arrt_bank') || 'null'); } catch(e) {}
       if (key && Array.isArray(bank) && bank.length) { this.setQuestions(bank); this.unlocked = true; }
       else if (key) { await this.unlock(key, true); }
+      if (!this.unlocked && /[?&]purchased=1/.test(location.search)) {
+        this.unlockErr = false;
+        this.unlockMsg = 'Thanks for buying! Your license key is in your email receipt from Polar. Paste it above to unlock.';
+      }
       this.loading = false;
     },
 

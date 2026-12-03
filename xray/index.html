@@ -89,6 +89,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .films img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#000}
 .films-cap{font-size:14px;color:#8FA3AD;margin:8px 0 0}
 @media (max-width:640px){.films{gap:8px}}
+.teach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:32px}
+.teach figure{margin:0}
+.teach img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
 </style>
 </head>
 <body>
@@ -173,6 +176,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <figure><img src="/img/xray-hand.jpg" alt="Hand and wrist radiograph" loading="lazy"></figure>
 </div>
 <p class="films-cap">From my teaching file. Identifying details cropped out.</p>
+<div class="teach">
+<figure><img src="/img/xray-teaching-skeleton.jpg" alt="Jared shaking hands with a paper skeleton on a classroom wall" width="1200" height="900" loading="lazy"></figure>
+<figure><img src="/img/xray-teaching-models.jpg" alt="Jared smiling beside a spine model, lung, kidney and skull models in an anatomy lab" width="1200" height="900" loading="lazy"></figure>
+</div>
+<p class="films-cap">In the lab with the teaching models.</p>
 </div>
 </section>
 

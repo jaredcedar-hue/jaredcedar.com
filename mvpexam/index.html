@@ -241,6 +241,7 @@ input,select{font:inherit}
 const BUY_URL = 'https://YOUR-STORE.lemonsqueezy.com/buy/YOUR-PRODUCT';
 const UNLOCK_URL = 'https://mvpexam-unlock.YOUR-SUBDOMAIN.workers.dev/unlock';
 const FULL_COUNT = 819;
+const STORE_READY = !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
 </script>
 
 <div x-data="app()" x-init="init()">
@@ -297,7 +298,11 @@ const FULL_COUNT = 819;
         <div x-show="!unlocked && (mode==='home'||mode==='unlock')" class="unlock" style="order:0">
           <h2>Unlock all 819 questions for $19</h2>
           <p>One payment, no subscription. You get every question, the 220-question timed exam, and all image-based items. After checkout you'll get a license key by email. Paste it here to unlock.</p>
-          <div class="unlock-row">
+          <div class="unlock-row" x-show="!STORE_READY">
+            <a class="btn btn-primary" href="mailto:JaredCedar@me.com?subject=ARRT%20Review%20full%20version">Email me when it's ready</a>
+            <span class="text-sm text-muted">The full version is almost ready.</span>
+          </div>
+          <div class="unlock-row" x-show="STORE_READY">
             <a class="btn btn-primary" :href="BUY_URL" target="_blank" rel="noopener">Buy full access · $19</a>
             <input class="form-input" type="text" placeholder="Paste your license key" x-model.trim="unlockInput" @keydown.enter="unlock()" autocomplete="off" spellcheck="false">
             <button class="btn btn-secondary" @click="unlock()" :disabled="unlocking || !unlockInput" x-text="unlocking ? 'Checking…' : 'Unlock'"></button>

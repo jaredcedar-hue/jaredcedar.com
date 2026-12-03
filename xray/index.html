@@ -76,6 +76,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .atlas-audio{flex:1 1 300px}
 .atlas-audio .fine{margin:8px 0 0;font-size:14px;color:#8FA3AD}
 @media (max-width:640px){.atlas{padding:24px}}
+.atlas-shots{flex:1 1 100%;display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.atlas-shots figure{margin:0}
+.atlas-shots img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #2E4650}
+.atlas-shots figcaption{font-size:14px;color:#8FA3AD;margin-top:8px}
+@media (max-width:760px){.atlas-shots{grid-template-columns:1fr}.atlas-shots .tall img{max-width:360px}}
 .vids{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .vids a{display:inline-block;border:1px solid #4A6573;border-radius:6px;padding:10px 16px;color:#E8EEF2;text-decoration:none;font-weight:500}
 .vids a:hover{border-color:#7FD6E0;color:#7FD6E0}
@@ -229,6 +234,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <li><a href="https://kp.qumucloud.com/view/Chest_AP_Video" target="_blank" rel="noopener">Chest AP</a></li>
 </ul>
 <p class="fine">Videos from the Kaiser Permanente School of Allied Health Sciences, linked with permission.</p>
+</div>
+<div class="atlas-shots">
+<figure class="wide"><img src="/img/atlas-browse.jpg" alt="Positioning Atlas showing the Chest section: six projection cards with kVp, SID, grid and IR size tags and Watch and Radiopaedia buttons" width="1600" height="713" loading="lazy"><figcaption>Browse by body region. Every projection shows its technique at a glance.</figcaption></figure>
+<figure class="tall"><img src="/img/atlas-card.jpg" alt="Expanded PA Chest card in the Positioning Atlas with patient position, central ray, IR size, SID and grid" width="900" height="1064" loading="lazy"><figcaption>Open a projection for positioning, central ray and image criteria.</figcaption></figure>
 </div>
 </div>
 </div>

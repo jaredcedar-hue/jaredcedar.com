@@ -36,6 +36,11 @@ footer div{max-width:1000px;margin:0 auto;padding:28px 40px;color:#5A5248;font-s
 @media (max-width:640px){.top,header.piece{padding-left:20px;padding-right:20px}h1{font-size:44px}.sheet{padding:28px 20px;margin:16px 0 48px;border-left:0;border-right:0}.script{font-size:14px}.script .char{margin-left:30%}.script .dial{margin:0 4% 14px 10%}.script .paren{margin-left:20%;max-width:60%}}
 .intro{max-width:1000px;margin:0 auto;padding:56px 40px 24px}
 .intro p{font-size:20px;color:#4A443C;max-width:620px;margin:0}
+.intro{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.intro .copy{flex:1 1 440px}
+.intro figure{flex:0 1 300px;margin:0}
+.intro figure img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 30px rgba(26,26,26,.18)}
+.intro figcaption{margin-top:10px;font-size:14px;color:#5A5248}
 .list{max-width:1000px;margin:0 auto;padding:16px 40px 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .item{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#1A1A1A;background:#FFFFFF;border:1px solid #E2DCCF;border-radius:14px;padding:32px;min-height:240px}
 .item:hover{border-color:#7A4E8C}
@@ -47,7 +52,7 @@ footer div{max-width:1000px;margin:0 auto;padding:28px 40px;color:#5A5248;font-s
 </head>
 <body>
 <div class="top"><a class="home" href="/">Jared Cedar</a><nav><a href="/writing/">Writing</a><a href="/songs/">Songs</a><a href="/neptune-high/">Neptune High</a></nav></div>
-<header class="intro"><div class="kind">Writing</div><h1>Things I've written</h1><p>Screenplays, a sketch and a short story, mostly comedy. They're credited as I wrote them, under Jared Maliga.</p></header>
+<header class="intro"><div class="copy"><div class="kind">Writing</div><h1>Things I've written</h1><p>Screenplays, a sketch and a short story, mostly comedy. They're credited as I wrote them, under Jared Maliga.</p></div><figure><img src="/img/writing-portrait.jpg" alt="Painted-style portrait of Jared in a dark robe, holding a brass sphere, in a gilded frame" width="900" height="1146"><figcaption>The writer, as an old master might have painted him. Made with AI.</figcaption></figure></header>
 <div class="list">
 <a class="item" href="/writing/ping-pong-pam/"><div class="kind">Feature screenplay · excerpt</div><h2>Ping Pong Pam</h2><p>A drifting nobody with a natural gift for ping pong gets pulled into the orbit of a table tennis dynasty in St. Paul, and its unreadable star, Pam.</p><span class="go">Read the opening →</span></a>
 <a class="item" href="/writing/the-cat/"><div class="kind">Short film script</div><h2>The Cat</h2><p>A worn-down commuter comes home to a stray his wife has adopted, and a week to find it a new owner. Dark comedy.</p><span class="go">Read it →</span></a>

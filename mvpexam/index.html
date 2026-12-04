@@ -253,7 +253,8 @@ const BUY_URL = 'https://buy.polar.sh/polar_cl_PYTfOGd56FtH9r0xje4l3sN3UFAqVTdlH
 const UNLOCK_URL = 'https://mvpexam-unlock.paddlerad.workers.dev/unlock';
 const FULL_COUNT = 560;
 const SALES_PAUSED = true; // flip to false when the question review is done
-const STORE_READY = !SALES_PAUSED && !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
+const TEST_MODE = new URLSearchParams(location.search).has('test'); // ?test shows Buy + unlock while sales are paused
+const STORE_READY = (!SALES_PAUSED || TEST_MODE) && !BUY_URL.includes('YOUR-') && !UNLOCK_URL.includes('YOUR-');
 </script>
 
 <div x-data="app()" x-init="init()">
@@ -364,7 +365,7 @@ const STORE_READY = !SALES_PAUSED && !BUY_URL.includes('YOUR-') && !UNLOCK_URL.i
         <div class="card">
           <h2 x-text="mode==='timed'?'Timed Exam Setup':'Exam Setup'"></h2>
           <p class="text-sm text-muted mb-4" x-text="mode==='timed'?'Full-length mock exam: 220 questions, 3.5 hour time limit.':'Configure your practice exam below.'"></p>
-          <div class="sample-note" x-show="!unlocked">Free sample: 50 of 819 questions. <a @click="switchMode('unlock')">Unlock all for $19 →</a></div>
+          <div class="sample-note" x-show="!unlocked">Free sample: 50 of 560 questions. <a @click="switchMode('unlock')">Unlock all for $19 →</a></div>
 
           <div class="form-group">
             <label>Category</label>
@@ -511,7 +512,7 @@ const STORE_READY = !SALES_PAUSED && !BUY_URL.includes('YOUR-') && !UNLOCK_URL.i
         <div class="card">
           <h2>Flashcard Study Mode</h2>
           <p class="text-sm text-muted mb-4">Review questions as flashcards — no time pressure.</p>
-          <div class="sample-note" x-show="!unlocked">Free sample: 50 of 819 questions. <a @click="switchMode('unlock')">Unlock all for $19 →</a></div>
+          <div class="sample-note" x-show="!unlocked">Free sample: 50 of 560 questions. <a @click="switchMode('unlock')">Unlock all for $19 →</a></div>
           <div class="form-group">
             <label>Category</label>
             <select class="form-select" x-model="setupCat">
